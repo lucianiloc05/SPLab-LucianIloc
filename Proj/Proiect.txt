@@ -1,0 +1,10 @@
+Proiect:
+
+Ferma de Mere! (Apple Farm)
+
+Apple Farm → Orchard → Section → Apple Tree → [Maintenance Record, Treatment, Harvest (kg), Quality Grade, Observation / Note, Tree Age (years)]
+
+Tehnologii:
+- RESTful API / Spring Boot
+- PostgreSQL
+- HTML + Javascript + CSS Frontend
