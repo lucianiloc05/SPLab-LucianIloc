@@ -2,6 +2,8 @@ package org.sp.redapple.command;
 
 import lombok.RequiredArgsConstructor;
 import org.sp.redapple.model.AppleFarm;
+import org.sp.redapple.observer.FarmEvent;
+import org.sp.redapple.observer.FarmEventAction;
 
 @RequiredArgsConstructor
 public class CreateFarmCommand implements Command<AppleFarm> {
@@ -11,6 +13,8 @@ public class CreateFarmCommand implements Command<AppleFarm> {
 
     @Override
     public AppleFarm execute() {
-        return context.getFarmService().createFarm(farm);
+        AppleFarm saved = context.getFarmService().createFarm(farm);
+        context.getFarmSubject().notifyObservers(FarmEvent.of(FarmEventAction.FARM_CREATED, saved, null));
+        return saved;
     }
 }

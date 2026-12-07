@@ -2,6 +2,8 @@ package org.sp.redapple.command;
 
 import lombok.RequiredArgsConstructor;
 import org.sp.redapple.model.BaseFarmElement;
+import org.sp.redapple.observer.FarmEvent;
+import org.sp.redapple.observer.FarmEventAction;
 
 @RequiredArgsConstructor
 public class DeleteElementCommand implements Command<BaseFarmElement> {
@@ -11,6 +13,8 @@ public class DeleteElementCommand implements Command<BaseFarmElement> {
 
     @Override
     public BaseFarmElement execute() {
-        return context.getFarmService().deleteElement(elementId);
+        BaseFarmElement deleted = context.getFarmService().deleteElement(elementId);
+        context.getFarmSubject().notifyObservers(FarmEvent.of(FarmEventAction.ELEMENT_DELETED, deleted, null));
+        return deleted;
     }
 }
