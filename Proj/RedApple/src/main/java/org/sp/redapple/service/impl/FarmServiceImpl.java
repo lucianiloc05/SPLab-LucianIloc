@@ -7,8 +7,6 @@ import org.sp.redapple.model.FarmContainer;
 import org.sp.redapple.repository.AppleFarmRepository;
 import org.sp.redapple.repository.FarmElementRepository;
 import org.sp.redapple.service.FarmService;
-import org.sp.redapple.visitor.FarmSummary;
-import org.sp.redapple.visitor.FarmSummaryVisitor;
 import org.sp.redapple.visitor.FarmTreeNode;
 import org.sp.redapple.visitor.FarmViewVisitor;
 import org.springframework.stereotype.Service;
@@ -69,15 +67,6 @@ public class FarmServiceImpl implements FarmService {
         FarmViewVisitor visitor = new FarmViewVisitor();
         element.accept(visitor);
         return visitor.getRootNode();
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public FarmSummary summarizeElement(Long id) {
-        BaseFarmElement element = findElementOrThrow(id);
-        FarmSummaryVisitor visitor = new FarmSummaryVisitor();
-        element.accept(visitor);
-        return visitor.buildSummary();
     }
 
     @Override

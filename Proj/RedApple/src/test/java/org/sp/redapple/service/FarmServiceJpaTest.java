@@ -16,6 +16,7 @@ import org.sp.redapple.model.Section;
 import org.sp.redapple.model.TreatmentRecord;
 import org.sp.redapple.repository.AppleFarmRepository;
 import org.sp.redapple.repository.FarmElementRepository;
+import org.sp.redapple.strategy.FormattedSummary;
 import org.sp.redapple.visitor.FarmSummary;
 import org.sp.redapple.visitor.FarmTreeNode;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,6 +34,9 @@ class FarmServiceJpaTest {
 
     @Autowired
     private FarmService farmService;
+
+    @Autowired
+    private FarmSummaryService farmSummaryService;
 
     @Autowired
     private AppleFarmRepository appleFarmRepository;
@@ -67,7 +71,7 @@ class FarmServiceJpaTest {
         assertThat(view.children()).hasSize(1);
         assertThat(view.children().get(0).children().get(0).children().get(0).children()).hasSize(5);
 
-        FarmSummary summary = farmService.summarizeElement(farm.getId());
+        FarmSummary summary = farmSummaryService.summarizeElement(farm.getId());
         assertThat(summary.orchardCount()).isEqualTo(1);
         assertThat(summary.sectionCount()).isEqualTo(1);
         assertThat(summary.treeCount()).isEqualTo(1);
@@ -80,6 +84,10 @@ class FarmServiceJpaTest {
         assertThat(summary.observationCount()).isEqualTo(1);
         assertThat(summary.averageQualityScore()).isEqualTo(94.0);
         assertThat(summary.gradeBreakdown()).containsEntry(QualityGrade.A, 1);
+
+        FormattedSummary csvSummary = farmSummaryService.formatSummary(farm.getId(), "csv");
+        assertThat(csvSummary.mediaType()).isEqualTo("text/csv");
+        assertThat(csvSummary.body()).contains("\"RedApple Estate\"").contains("52.50");
     }
 
     @Test
