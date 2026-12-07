@@ -2,8 +2,16 @@ package org.sp.redapple.service.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.sp.redapple.model.AppleFarm;
+import org.sp.redapple.model.AppleTree;
 import org.sp.redapple.model.BaseFarmElement;
 import org.sp.redapple.model.FarmContainer;
+import org.sp.redapple.model.HarvestRecord;
+import org.sp.redapple.model.MaintenanceRecord;
+import org.sp.redapple.model.ObservationNote;
+import org.sp.redapple.model.Orchard;
+import org.sp.redapple.model.QualityGradeRecord;
+import org.sp.redapple.model.Section;
+import org.sp.redapple.model.TreatmentRecord;
 import org.sp.redapple.repository.AppleFarmRepository;
 import org.sp.redapple.repository.FarmElementRepository;
 import org.sp.redapple.service.FarmService;
@@ -58,6 +66,82 @@ public class FarmServiceImpl implements FarmService {
 
         container.add(child);
         return farmElementRepository.saveAndFlush(child);
+    }
+
+    @Override
+    @Transactional
+    public FarmTreeNode updateElement(Long id, BaseFarmElement updates) {
+        Objects.requireNonNull(updates, "Updated element payload must not be null.");
+        validateElementName(updates);
+
+        BaseFarmElement existing = findElementOrThrow(id);
+        if (existing.getElementType() != updates.getElementType()) {
+            throw new IllegalArgumentException(
+                "Cannot change element type from " + existing.getElementType() + " to " + updates.getElementType() + "."
+            );
+        }
+
+        existing.setName(updates.getName());
+        applySubclassFields(existing, updates);
+        BaseFarmElement saved = farmElementRepository.saveAndFlush(existing);
+
+        FarmViewVisitor visitor = new FarmViewVisitor();
+        saved.accept(visitor);
+        return visitor.getRootNode();
+    }
+
+    private static void applySubclassFields(BaseFarmElement existing, BaseFarmElement updates) {
+        switch (existing) {
+            case AppleFarm farm -> farm.setLocation(((AppleFarm) updates).getLocation());
+            case Orchard orchard -> orchard.setAreaHectares(((Orchard) updates).getAreaHectares());
+            case Section section -> section.setSoilType(((Section) updates).getSoilType());
+            case AppleTree tree -> {
+                AppleTree incoming = (AppleTree) updates;
+                tree.setVariety(incoming.getVariety());
+                tree.setAgeYears(incoming.getAgeYears());
+            }
+            case HarvestRecord harvest -> {
+                HarvestRecord incoming = (HarvestRecord) updates;
+                harvest.setWeightKg(incoming.getWeightKg());
+                if (incoming.getRecordedDate() != null) {
+                    harvest.setRecordedDate(incoming.getRecordedDate());
+                }
+            }
+            case TreatmentRecord treatment -> {
+                TreatmentRecord incoming = (TreatmentRecord) updates;
+                treatment.setSubstance(incoming.getSubstance());
+                treatment.setDosageLiters(incoming.getDosageLiters());
+                if (incoming.getRecordedDate() != null) {
+                    treatment.setRecordedDate(incoming.getRecordedDate());
+                }
+            }
+            case MaintenanceRecord maintenance -> {
+                MaintenanceRecord incoming = (MaintenanceRecord) updates;
+                maintenance.setActionType(incoming.getActionType());
+                maintenance.setPerformedBy(incoming.getPerformedBy());
+                if (incoming.getRecordedDate() != null) {
+                    maintenance.setRecordedDate(incoming.getRecordedDate());
+                }
+            }
+            case QualityGradeRecord quality -> {
+                QualityGradeRecord incoming = (QualityGradeRecord) updates;
+                if (incoming.getGrade() != null) {
+                    quality.setGrade(incoming.getGrade());
+                }
+                quality.setScore(incoming.getScore());
+                if (incoming.getRecordedDate() != null) {
+                    quality.setRecordedDate(incoming.getRecordedDate());
+                }
+            }
+            case ObservationNote note -> {
+                ObservationNote incoming = (ObservationNote) updates;
+                note.setContent(incoming.getContent());
+                if (incoming.getRecordedDate() != null) {
+                    note.setRecordedDate(incoming.getRecordedDate());
+                }
+            }
+            default -> throw new IllegalArgumentException("Unsupported element type: " + existing.getElementType());
+        }
     }
 
     @Override

@@ -18,6 +18,8 @@ public interface FarmService {
 
     BaseFarmElement addChild(Long parentId, BaseFarmElement child);
 
+    FarmTreeNode updateElement(Long id, BaseFarmElement updates);
+
     FarmTreeNode viewElement(Long id);
 
     BaseFarmElement deleteElement(Long id);
