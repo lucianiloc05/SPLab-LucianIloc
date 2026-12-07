@@ -1,5 +1,8 @@
 package org.sp.redapple.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -8,6 +11,8 @@ import org.sp.redapple.visitor.FarmVisitor;
 
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "treatment_records")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
 @Setter
@@ -15,6 +20,7 @@ public class TreatmentRecord extends TreeRecord {
 
     private String substance;
 
+    @Column(name = "dosage_liters", nullable = false)
     private double dosageLiters;
 
     public TreatmentRecord(String name, String substance, double dosageLiters, LocalDate recordedDate) {

@@ -1,5 +1,10 @@
 package org.sp.redapple.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -9,13 +14,18 @@ import org.sp.redapple.visitor.FarmVisitor;
 import java.time.LocalDate;
 import java.util.Objects;
 
+@Entity
+@Table(name = "quality_grade_records")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
 @Setter
 public class QualityGradeRecord extends TreeRecord {
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private QualityGrade grade;
 
+    @Column(nullable = false)
     private int score;
 
     public QualityGradeRecord(String name, QualityGrade grade, int score, LocalDate recordedDate) {
