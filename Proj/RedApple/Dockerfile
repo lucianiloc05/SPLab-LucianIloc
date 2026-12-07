@@ -11,7 +11,7 @@ FROM maven:3.9-eclipse-temurin-21 AS backend-build
 WORKDIR /app/backend
 COPY pom.xml .
 COPY src ./src
-COPY --from=frontend-build /app/src/main/resources/static/app.js ./src/main/resources/static/app.js
+COPY --from=frontend-build /app/src/main/resources/static/js ./src/main/resources/static/js
 RUN mvn clean package -DskipTests
 
 # Stage 3: Run the combined application
