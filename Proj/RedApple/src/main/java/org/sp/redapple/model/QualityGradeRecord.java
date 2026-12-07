@@ -4,6 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.sp.redapple.visitor.FarmVisitor;
 
 import java.time.LocalDate;
 import java.util.Objects;
@@ -33,5 +34,10 @@ public class QualityGradeRecord extends TreeRecord {
     @Override
     public ElementType getElementType() {
         return ElementType.QUALITY_GRADE;
+    }
+
+    @Override
+    public void accept(FarmVisitor visitor) {
+        visitor.visit(this);
     }
 }
