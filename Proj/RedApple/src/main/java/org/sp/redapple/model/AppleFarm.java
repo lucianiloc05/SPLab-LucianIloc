@@ -4,6 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.sp.redapple.visitor.FarmVisitor;
 
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
@@ -20,6 +21,11 @@ public class AppleFarm extends FarmContainer {
     @Override
     public ElementType getElementType() {
         return ElementType.FARM;
+    }
+
+    @Override
+    public void accept(FarmVisitor visitor) {
+        visitor.visit(this);
     }
 
     @Override

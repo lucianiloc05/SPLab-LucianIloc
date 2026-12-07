@@ -4,6 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.sp.redapple.visitor.FarmVisitor;
 
 import java.time.LocalDate;
 
@@ -32,5 +33,10 @@ public class TreatmentRecord extends TreeRecord {
     @Override
     public ElementType getElementType() {
         return ElementType.TREATMENT;
+    }
+
+    @Override
+    public void accept(FarmVisitor visitor) {
+        visitor.visit(this);
     }
 }

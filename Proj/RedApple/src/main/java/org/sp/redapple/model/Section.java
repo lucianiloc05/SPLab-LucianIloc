@@ -4,6 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.sp.redapple.visitor.FarmVisitor;
 
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
@@ -20,6 +21,11 @@ public class Section extends FarmContainer {
     @Override
     public ElementType getElementType() {
         return ElementType.SECTION;
+    }
+
+    @Override
+    public void accept(FarmVisitor visitor) {
+        visitor.visit(this);
     }
 
     @Override

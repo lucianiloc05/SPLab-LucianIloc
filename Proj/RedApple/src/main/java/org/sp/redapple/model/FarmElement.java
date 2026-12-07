@@ -1,5 +1,7 @@
 package org.sp.redapple.model;
 
+import org.sp.redapple.visitor.FarmVisitor;
+
 import java.util.Collections;
 import java.util.List;
 
@@ -14,6 +16,8 @@ public interface FarmElement {
     String getName();
 
     ElementType getElementType();
+
+    void accept(FarmVisitor visitor);
 
     default boolean isComposite() {
         return false;
