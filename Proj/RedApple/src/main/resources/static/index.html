@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedApple — Orchard &amp; Farm Manager</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+        <div class="brand">
+            <span class="brand-icon" aria-hidden="true">🍎</span>
+            <div>
+                <h1>RedApple</h1>
+                <p class="subtitle">Apple Farm Tree Manager</p>
+            </div>
+        </div>
+        <div class="header-status">
+            <span id="sse-badge" class="sse-badge disconnected">SSE: Connecting...</span>
+            <button id="refresh-btn" type="button" class="btn btn-wood">Refresh</button>
+        </div>
+    </div>
+</header>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<main class="workspace">
+    <!-- Left Panel: Farm Creation & Recursive Tree View -->
+    <section class="panel panel-tree">
+        <div class="panel-header">
+            <h2>Orchard Tree</h2>
+            <span class="hint">&lt;view&gt;</span>
+        </div>
+
+        <form id="create-farm-form" class="card-subform">
+            <h3>+ New Apple Farm</h3>
+            <div class="form-row">
+                <input id="farm-name" type="text" placeholder="Farm name (e.g. Livada Soarelui)" required>
+                <input id="farm-location" type="text" placeholder="Location (e.g. Bihor)" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Farm</button>
+        </form>
+
+        <div id="tree-container" class="tree-container">
+            <p class="empty-state">No farms yet. Create your first Apple Farm above.</p>
+        </div>
+    </section>
+
+    <!-- Center Panel: Selected Node Details & Context-Aware Add Child -->
+    <section class="panel panel-inspector">
+        <div class="panel-header">
+            <h2>Node Inspector</h2>
+            <span class="hint">&lt;add&gt;</span>
+        </div>
+
+        <div id="node-empty" class="empty-state">
+            Select any node from the Orchard Tree to inspect its details, add children, or view its summary.
+        </div>
+
+        <div id="node-details" class="hidden">
+            <div class="node-banner">
+                <div>
+                    <span id="detail-badge" class="type-badge">FARM</span>
+                    <h3 id="detail-name">—</h3>
+                    <span id="detail-id" class="muted"></span>
+                </div>
+                <button id="delete-node-btn" type="button" class="btn btn-danger">Delete Node</button>
+            </div>
+
+            <dl id="detail-attributes" class="attr-list"></dl>
+
+            <div id="add-child-section" class="card-subform">
+                <h3>Add Child Element</h3>
+                <form id="add-child-form">
+                    <label class="field-label" for="child-type-select">Child Type</label>
+                    <select id="child-type-select"></select>
+
+                    <div id="dynamic-fields" class="dynamic-fields"></div>
+
+                    <button type="submit" class="btn btn-primary">Add to Selected Node</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Right Panel: Summary Strategy Switcher & Live SSE Feed -->
+    <section class="panel panel-summary">
+        <div class="panel-header">
+            <h2>Summary &amp; Live Feed</h2>
+            <span class="hint">&lt;summary&gt;</span>
+        </div>
+
+        <div id="summary-empty" class="empty-state">
+            Select a Farm, Orchard, Section, or Tree to generate a live summary.
+        </div>
+
+        <div id="summary-section" class="hidden">
+            <div class="summary-toolbar">
+                <div class="format-tabs" role="tablist">
+                    <button type="button" class="tab-btn active" data-format="json">JSON</button>
+                    <button type="button" class="tab-btn" data-format="text">Plain Text</button>
+                    <button type="button" class="tab-btn" data-format="csv">CSV</button>
+                </div>
+                <button id="async-export-btn" type="button" class="btn btn-wood" title="Run async thread-pool CSV export">
+                    Async CSV
+                </button>
+            </div>
+
+            <div id="summary-cards" class="stats-grid"></div>
+
+            <div id="summary-raw-wrapper" class="hidden">
+                <pre id="summary-raw" class="summary-pre"></pre>
+                <div class="raw-actions">
+                    <button id="copy-summary-btn" type="button" class="btn btn-wood">Copy Output</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="sse-panel">
+            <div class="sse-panel-header">
+                <h3>Live Activity (SSE)</h3>
+                <button id="clear-feed-btn" type="button" class="btn-link">Clear</button>
+            </div>
+            <ul id="sse-feed" class="sse-feed">
+                <li class="feed-empty">Waiting for live farm events...</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <span>🍎 RedApple — Composite · Visitor · Strategy · Command · Chain of Responsibility · Observer (SSE)</span>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
