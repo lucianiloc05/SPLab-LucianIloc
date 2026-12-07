@@ -1,16 +1,22 @@
 package org.sp.redapple.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.sp.redapple.visitor.FarmVisitor;
 
+@Entity
+@Table(name = "orchards")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
 @Setter
 public class Orchard extends FarmContainer {
 
+    @Column(name = "area_hectares", nullable = false)
     private double areaHectares;
 
     public Orchard(String name, double areaHectares) {

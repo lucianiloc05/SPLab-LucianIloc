@@ -1,11 +1,16 @@
 package org.sp.redapple.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.sp.redapple.visitor.FarmVisitor;
 
+@Entity
+@Table(name = "apple_trees")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
 @Setter
@@ -13,6 +18,7 @@ public class AppleTree extends FarmContainer {
 
     private String variety;
 
+    @Column(name = "age_years", nullable = false)
     private int ageYears;
 
     public AppleTree(String name, String variety, int ageYears) {

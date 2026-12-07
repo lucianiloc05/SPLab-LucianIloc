@@ -1,11 +1,15 @@
 package org.sp.redapple.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.sp.redapple.visitor.FarmVisitor;
 
+@Entity
+@Table(name = "apple_farms")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
 @Setter

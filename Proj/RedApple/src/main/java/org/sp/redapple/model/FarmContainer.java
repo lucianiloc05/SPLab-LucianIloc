@@ -1,6 +1,10 @@
 package org.sp.redapple.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
@@ -13,9 +17,17 @@ import java.util.Objects;
  * Abstract Composite node that manages child {@link FarmElement} instances
  * while enforcing strict domain hierarchy rules and single-parent ownership.
  */
+@Entity
+@Table(name = "farm_containers")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public abstract class FarmContainer extends BaseFarmElement {
 
+    @OneToMany(
+        targetEntity = BaseFarmElement.class,
+        mappedBy = "parent",
+        cascade = CascadeType.ALL,
+        orphanRemoval = true
+    )
     private List<FarmElement> children = new ArrayList<>();
 
     protected FarmContainer(String name) {
