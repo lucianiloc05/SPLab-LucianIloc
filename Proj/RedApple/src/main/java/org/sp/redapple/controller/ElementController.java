@@ -8,6 +8,7 @@ import org.sp.redapple.command.CommandContext;
 import org.sp.redapple.command.DeleteElementCommand;
 import org.sp.redapple.command.GetSummaryCommand;
 import org.sp.redapple.command.SyncCommandExecutor;
+import org.sp.redapple.command.UpdateElementCommand;
 import org.sp.redapple.command.ViewElementCommand;
 import org.sp.redapple.model.BaseFarmElement;
 import org.sp.redapple.strategy.FormattedSummary;
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -50,6 +52,15 @@ public class ElementController {
     public ResponseEntity<FarmTreeNode> viewElement(@PathVariable Long id) {
         FarmTreeNode view = syncExecutor.execute(new ViewElementCommand(commandContext, id));
         return ResponseEntity.ok(view);
+    }
+
+    @PutMapping("/elements/{id}")
+    public ResponseEntity<FarmTreeNode> updateElement(
+        @PathVariable Long id,
+        @RequestBody BaseFarmElement updates
+    ) {
+        FarmTreeNode updated = syncExecutor.execute(new UpdateElementCommand(commandContext, id, updates));
+        return ResponseEntity.ok(updated);
     }
 
     @GetMapping("/elements/{id}/summary")
